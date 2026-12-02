@@ -1,10 +1,18 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\StaffHomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'public.placeholder')->name('beranda');
+Route::controller(PublicBookingController::class)->group(function () {
+    Route::get('/', 'home')->name('beranda');
+    Route::get('/booking', 'form')->name('booking.form');
+    Route::get('/booking/slots', 'slots')->name('booking.slots');
+    Route::post('/booking', 'store')->name('booking.store');
+    Route::get('/booking/{code}/konfirmasi', 'confirm')->name('booking.confirm');
+    Route::get('/status/{token}', 'status')->name('booking.status');
+});
 
 // Login staf (FR-22.1). Pembatasan percobaan ada di AuthService.
 Route::middleware('guest')->group(function () {

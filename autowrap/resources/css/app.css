@@ -176,3 +176,9 @@
         }
     }
 }
+.slot-full {
+    background-image: repeating-linear-gradient(135deg, transparent 0 5px, #82909a24 5px 7px);
+}
+label:has(input[type="radio"]:focus-visible) {
+    outline: 2px solid currentColor;
+}
